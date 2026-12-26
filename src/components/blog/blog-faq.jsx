@@ -23,13 +23,16 @@ const BlogFaq = ({ title = "FAQs", faqs }) => {
                 <AccordionItem
                   key={item.id}
                   value={item.id}
-                  className="border-b border-[#F3831C]/20"
+                  className="group/faq border-b border-[#F3831C]/20"
                 >
                   <AccordionTrigger className="cursor-pointer text-[#0F3652] font-medium hover:no-underline hover:text-[#F3831C] text-left">
                     {item.question}
                   </AccordionTrigger>
 
-                  <AccordionContent>
+                  <AccordionContent
+                    forceMount
+                    className="group-data-[state=closed]/faq:hidden"
+                  >
                     <p className="text-[#0F3652] text-base whitespace-pre-line">
                       {item.answer}
                     </p>

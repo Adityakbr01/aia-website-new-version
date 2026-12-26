@@ -49,6 +49,8 @@ RewriteRule ^robots\.txt$ - [L,NC]
 RewriteRule ^cia/?$ /cia-curriculum [R=301,L,NC]
 RewriteRule ^cfe/?$ /cfe-curriculum [R=301,L,NC]
 RewriteRule ^privacy-policy/?$ /policies [R=301,L,NC]
+RewriteRule ^become-cfe-in-just-30days/?$ /cfe-curriculum [R=301,L,NC]
+RewriteRule ^cia-challenge-prep-course/?$ /cia-challenge-curriculum [R=301,L,NC]
 
 # 3. Universal Trailing Slash Stripping (Strict NO Trailing Slash Policy)
 # Strips trailing slash from any URL (except root '/' and backend API calls)
