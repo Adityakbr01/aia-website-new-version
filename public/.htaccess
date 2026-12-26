@@ -1,4 +1,5 @@
 Options -Indexes -MultiViews
+ErrorDocument 404 /404.html
 
 # ----------------------------------------------------------------------
 # | MIME Types (Apache mod_mime for cPanel / LiteSpeed / Apache)       |
@@ -44,6 +45,11 @@ RewriteRule ^(sitemap(?:_index)?\.xml)$ - [L,NC]
 RewriteRule ^robots\.txt/$ /robots.txt [R=301,L,NC]
 RewriteRule ^robots\.txt$ - [L,NC]
 
+# 301 Redirects (placed before trailing-slash stripping for single-hop redirects)
+RewriteRule ^cia/?$ /cia-curriculum [R=301,L,NC]
+RewriteRule ^cfe/?$ /cfe-curriculum [R=301,L,NC]
+RewriteRule ^privacy-policy/?$ /policies [R=301,L,NC]
+
 # 3. Universal Trailing Slash Stripping (Strict NO Trailing Slash Policy)
 # Strips trailing slash from any URL (except root '/' and backend API calls)
 RewriteCond %{REQUEST_URI} !^/webapi/ [NC]
@@ -63,15 +69,10 @@ RewriteCond %{REQUEST_URI} !\.gz$ [NC]
 RewriteCond %{REQUEST_FILENAME}\.gz -s
 RewriteRule ^(.+)$ $1.gz [L]
 
-# 6. Serve SSG Pre-rendered Static HTML or SPA Fallback
+# 6. Serve SSG Pre-rendered Static HTML (missing paths return HTTP 404 via ErrorDocument)
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f [OR]
 RewriteCond %{REQUEST_FILENAME}/index.html -f
 RewriteRule ^(.+?)/?$ /$1/index.html [L]
-
-RewriteCond %{REQUEST_URI} !^/webapi/ [NC]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
 </IfModule>
 
 # 7. Security Headers & Static asset caching for Apache / cPanel / LiteSpeed
